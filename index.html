@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calidef Collectables | Premium GPK • F1 • Rare Collectables</title>
+  
+  <style>
+    /* ========== CSS CUSTOM PROPERTIES & DESIGN SYSTEM ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --hue-deep: 260;
+      --bg-deep: hsl(var(--hue-deep), 20%, 5%);
+      --surface-1: hsl(var(--hue-deep), 25%, 10%);
+      --surface-2: hsl(var(--hue-deep), 20%, 15%);
+      --surface-glass: hsla(var(--hue-deep), 30%, 12%, 0.7);
+      --surface-card: hsla(var(--hue-deep), 25%, 18%, 0.8);
+      
+      --text-primary: hsl(40, 30%, 92%);
+      --text-secondary: hsl(40, 15%, 75%);
+      --text-muted: hsl(40, 10%, 60%);
+      
+      --accent-gpk: hsl(350, 100%, 65%);
+      --accent-f1: hsl(0, 85%, 55%);
+      --accent-random: hsl(30, 100%, 50%);
+      --gold: hsl(45, 80%, 55%);
+      --gold-light: hsl(45, 90%, 70%);
+      --paypal-blue: hsl(228, 70%, 45%);
+      --ebay-red: hsl(0, 90%, 45%);
+      
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      
+      --font-display: 'Clash Display', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      
+      --backdrop-blur: blur(24px) saturate(180%);
+      --backdrop-blur-light: blur(12px) saturate(150%);
+      --glass-border: 1px solid hsla(0, 0%, 100%, 0.08);
+      --glass-border-hover: 1px solid hsla(45, 80%, 55%, 0.3);
+      --shadow-floating: 0 30px 60px -20px hsla(0, 0%, 0%, 0.8), 
+                         0 0 0 1px hsla(45, 80%, 55%, 0.1);
+      --shadow-expanded: 0 40px 80px -25px hsla(45, 80%, 55%, 0.3),
+                         0 0 0 2px hsla(45, 80%, 55%, 0.4);
+      
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --duration-normal: 0.6s;
+      --duration-fast: 0.3s;
+      
+      --radius-sm: 0.75rem;
+      --radius-md: 1.25rem;
+      --radius-lg: 2rem;
+      --radius-xl: 3rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ========== PARALLAX BACKGROUND SYSTEM ========== */
+    .parallax-container {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse at 30% 20%, 
+        hsl(280, 40%, 15%) 0%, 
+        var(--bg-deep) 70%
+      );
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: -20%;
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+    }
+
+    .parallax-layer-1 {
+      background-image: 
+        radial-gradient(circle at 20% 30%, hsla(350, 100%, 65%, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, hsla(30, 100%, 50%, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, hsla(45, 80%, 55%, 0.04) 0%, transparent 60%);
+      animation: parallaxDrift 30s infinite alternate ease-in-out;
+    }
+
+    .parallax-layer-2 {
+      background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 100px, hsla(45, 80%, 55%, 0.02) 100px, hsla(45, 80%, 55%, 0.02) 101px),
+        repeating-linear-gradient(-45deg, transparent, transparent 150px, hsla(350, 100%, 65%, 0.02) 150px, hsla(350, 100%, 65%, 0.02) 151px);
+      animation: parallaxDrift 25s infinite alternate-reverse ease-in-out;
+    }
+
+    .parallax-layer-3 {
+      background-image: 
+        radial-gradient(2px 2px at 15% 25%, hsla(45, 80%, 55%, 0.3), transparent),
+        radial-gradient(2px 2px at 75% 45%, hsla(350, 100%, 65%, 0.3), transparent),
+        radial-gradient(1px 1px at 55% 75%, hsla(30, 100%, 50%, 0.4), transparent),
+        radial-gradient(2px 2px at 35% 65%, hsla(0, 85%, 55%, 0.3), transparent),
+        radial-gradient(1px 1px at 85% 15%, hsla(45, 80%, 55%, 0.4), transparent);
+      background-size: 200% 200%;
+      animation: particleFloat 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes parallaxDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-30px, -20px) scale(1.02); }
+    }
+
+    @keyframes particleFloat {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .site-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xl);
+    }
+
+    /* ========== HEADER ========== */
+    .brand-header {
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border: var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-2xl);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      box-shadow: var(--shadow-floating);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gpk), var(--gold), var(--accent-f1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .logo-container:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-icon {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 20px hsla(45, 80%, 55%, 0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, hsl(40, 100%, 80%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: var(--space-md);
+      background: hsla(0, 0%, 100%, 0.03);
+      border-radius: var(--radius-md);
+      border: 1px solid hsla(0, 0%, 100%, 0.05);
+    }
+
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+    }
+
+    /* ========== NAVIGATION ========== */
+    .nav-pills {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: var(--space-sm) 0;
+    }
+
+    .nav-pill {
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-blur-light);
+      border: var(--glass-border);
+      border-radius: 50px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out-expo);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
+    .nav-pill:hover {
+      background: hsla(45, 80%, 55%, 0.1);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .nav-pill.active {
+      background: var(--gold);
+      color: var(--bg-deep);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ========== PAGE SYSTEM ========== */
+    .page-container {
+      position: relative;
+      min-height: 60vh;
+    }
+
+    .page {
+      display: none;
+      animation: pageEnter 0.6s var(--ease-out-expo);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========== HERO BANNER ========== */
+    .hero-banner {
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-blur);
+      border: var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-floating);
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, hsla(45, 80%, 55%, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+      background: linear-gradient(to right, #fff, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ========== FLOATING CARDS ========== */
+    .collectible-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .floating-card {
+      background: var(--surface-card);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border: var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-floating);
+      transition: all var(--duration-normal) var(--ease-out-expo);
+      position: relative;
+      overflow: visible;
+      cursor: default;
+    }
+
+    .floating-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, transparent 30%, hsla(45, 80%, 55%, 0.1) 50%, transparent 70%);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity var(--duration-normal);
+    }
+
+    .floating-card:hover::before {
+      opacity: 1;
+    }
+
+    .floating-card.expanded {
+      box-shadow: var(--shadow-expanded);
+      transform: scale(1.02);
+      z-index: 10;
+    }
+
+    .card-header {
+      padding: var(--space-xl) var(--space-2xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .card-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+    }
+
+    .gpk-icon { background: hsla(350, 100%, 65%, 0.15); box-shadow: 0 0 30px hsla(350, 100%, 65%, 0.2); }
+    .f1-icon { background: hsla(0, 85%, 55%, 0.15); box-shadow: 0 0 30px hsla(0, 85%, 55%, 0.2); }
+    .random-icon { background: hsla(30, 100%, 50%, 0.15); box-shadow: 0 0 30px hsla(30, 100%, 50%, 0.2); }
+    .about-icon { background: hsla(220, 70%, 60%, 0.15); box-shadow: 0 0 30px hsla(220, 70%, 60%, 0.2); }
+    .faq-icon { background: hsla(160, 70%, 50%, 0.15); box-shadow: 0 0 30px hsla(160, 70%, 50%, 0.2); }
+    .contact-icon { background: hsla(280, 70%, 60%, 0.15); box-shadow: 0 0 30px hsla(280, 70%, 60%, 0.2); }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      background: linear-gradient(to right, #fff, #ddd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .expand-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .expand-indicator {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: hsla(0, 0%, 100%, 0.05);
+      border: 1px solid hsla(0, 0%, 100%, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--duration-normal) var(--ease-spring);
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .floating-card.expanded .expand-indicator {
+      transform: rotate(180deg);
+      background: hsla(45, 80%, 55%, 0.2);
+      border-color: var(--gold);
+    }
+
+    .card-expandable-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.8s var(--ease-out-expo), padding 0.6s var(--ease-out-expo), opacity 0.4s var(--ease-out-expo);
+      opacity: 0;
+      background: hsla(0, 0%, 0%, 0.2);
+      border-top: 1px solid transparent;
+    }
+
+    .floating-card.expanded .card-expandable-content {
+      max-height: 800px;
+      opacity: 1;
+      border-top: 1px solid hsla(45, 80%, 55%, 0.2);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      gap: var(--space-lg);
+      overflow-x: auto;
+      overflow-y: visible;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding: var(--space-md) var(--space-sm);
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+    }
+
+    .slider-track::-webkit-scrollbar {
+      height: 8px;
+    }
+    .slider-track::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 10px;
+    }
+    .slider-track::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* ========== PRODUCT CARD WITH PURCHASE OPTIONS ========== */
+    .product-card {
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+      background: hsla(0, 0%, 100%, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid hsla(0, 0%, 100%, 0.08);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      transition: all 0.4s var(--ease-spring);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, hsla(45, 80%, 55%, 0.1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.05);
+      border-color: hsla(45, 80%, 55%, 0.4);
+      box-shadow: 0 20px 40px -15px hsla(0, 0%, 0%, 0.8);
+      z-index: 5;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-visual {
+      font-size: 4rem;
+      filter: drop-shadow(0 10px 20px hsla(0, 0%, 0%, 0.5));
+      transition: transform 0.4s var(--ease-spring);
+      cursor: pointer;
+    }
+
+    .product-card:hover .product-visual {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .product-details {
+      text-align: center;
+      width: 100%;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: var(--space-xs);
+      cursor: pointer;
+    }
+
+    .product-rarity {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: var(--space-md);
+      display: block;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .btn {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out-expo);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-paypal {
+      background: var(--paypal-blue);
+      color: white;
+      box-shadow: 0 4px 15px hsla(228, 70%, 45%, 0.3);
+    }
+
+    .btn-paypal:hover {
+      background: hsl(228, 70%, 50%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px hsla(228, 70%, 45%, 0.4);
+    }
+
+    .btn-ebay {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--ebay-red);
+      box-shadow: 0 4px 15px hsla(0, 90%, 45%, 0.2);
+    }
+
+    .btn-ebay:hover {
+      background: var(--ebay-red);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px hsla(0, 90%, 45%, 0.3);
+    }
+
+    .btn-icon {
+      font-size: 1.2rem;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      background: var(--accent-gpk);
+      color: white;
+      font-size: 0.6rem;
+      padding: 2px 8px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .f1-badge { background: var(--accent-f1); }
+    .random-badge { background: var(--accent-random); }
+
+    /* ========== HIDDEN PAGE CONTENT STYLES ========== */
+    .page-content {
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-blur);
+      border: var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl);
+      box-shadow: var(--shadow-floating);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-2xl);
+    }
+
+    .about-card {
+      background: hsla(0, 0%, 100%, 0.03);
+      border: var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .about-icon-large {
+      font-size: 4rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .faq-item {
+      background: hsla(0, 0%, 100%, 0.03);
+      border: var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-md);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--gold);
+    }
+
+    .faq-question {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease-out-expo);
+      color: var(--text-secondary);
+    }
+
+    .faq-item.expanded .faq-answer {
+      max-height: 200px;
+      margin-top: var(--space-md);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 600px;
+      margin: var(--space-2xl) auto 0;
+    }
+
+    .form-input {
+      background: hsla(0, 0%, 100%, 0.05);
+      border: var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: hsla(0, 0%, 100%, 0.08);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: var(--gold);
+      color: var(--bg-deep);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-2xl);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px hsla(45, 80%, 55%, 0.3);
+    }
+
+    /* ========== MODAL WITH PURCHASE OPTIONS ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: hsla(0, 0%, 0%, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out-expo);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: var(--surface-card);
+      backdrop-filter: var(--backdrop-blur);
+      border: var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      transform: scale(0.8);
+      transition: transform 0.5s var(--ease-spring);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: var(--space-lg);
+      right: var(--space-lg);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: hsla(0, 0%, 100%, 0.1);
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: hsla(0, 0%, 100%, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .modal-product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .modal-btn {
+      padding: var(--space-md) var(--space-xl);
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    /* ========== FOOTER ========== */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-2xl);
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-blur);
+      border-radius: var(--radius-xl);
+      border: var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-xl);
+      margin-top: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      color: var(--gold);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .site-wrapper { padding: var(--space-md); }
+      .brand-header { flex-direction: column; text-align: center; }
+      .header-stats { width: 100%; justify-content: center; }
+      .product-card { flex: 0 0 240px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Multi-layered Parallax Background -->
+  <div class="parallax-container">
+    <div class="parallax-layer parallax-layer-1"></div>
+    <div class="parallax-layer parallax-layer-2"></div>
+    <div class="parallax-layer parallax-layer-3"></div>
+  </div>
+
+  <!-- Main Site Content -->
+  <div class="site-wrapper">
+    <!-- Header -->
+    <header class="brand-header">
+      <div class="logo-container" data-page="home">
+        <div class="logo-icon">💎</div>
+        <div>
+          <h1 class="logo-text">CALIDEF</h1>
+          <p class="tagline">Collectables & Curiosities</p>
+        </div>
+      </div>
+      
+      <div class="header-stats">
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Cards</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">⭐ 4.9</span>
+          <span class="stat-label">Rating</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">24H</span>
+          <span class="stat-label">Shipping</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-pills" id="mainNav">
+      <div class="nav-pill active" data-page="home">🏠 Home</div>
+      <div class="nav-pill" data-page="about">ℹ️ About</div>
+      <div class="nav-pill" data-page="faq">❓ FAQ</div>
+      <div class="nav-pill" data-page="contact">📧 Contact</div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container">
+      <!-- HOME PAGE -->
+      <div class="page active" id="homePage">
+        <div class="hero-banner">
+          <h2 class="hero-title">Discover Rare Treasures</h2>
+          <p class="hero-subtitle">From vintage Garbage Pail Kids to premium Formula 1 cards and unexpected collectables. Every piece tells a story.</p>
+        </div>
+
+        <div class="collectible-grid" id="collectibleGrid" style="margin-top: var(--space-2xl);">
+          <!-- GPK Section -->
+          <div class="floating-card" id="gpkSection" data-category="gpk">
+            <div class="card-header">
+              <div class="card-identity">
+                <div class="card-icon-wrapper gpk-icon">🗑️</div>
+                <div>
+                  <h3 class="card-title">Garbage Pail Kids</h3>
+                  <span class="card-count">12 premium cards available</span>
+                </div>
+              </div>
+              <div class="expand-controls">
+                <span class="expand-indicator">▼</span>
+              </div>
+            </div>
+            <div class="card-expandable-content">
+              <div class="slider-container">
+                <div class="slider-track" id="gpkSlider"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- F1 Section -->
+          <div class="floating-card" id="f1Section" data-category="f1">
+            <div class="card-header">
+              <div class="card-identity">
+                <div class="card-icon-wrapper f1-icon">🏎️</div>
+                <div>
+                  <h3 class="card-title">Formula 1 Cards</h3>
+                  <span class="card-count">10 championship cards</span>
+                </div>
+              </div>
+              <div class="expand-controls">
+                <span class="expand-indicator">▼</span>
+              </div>
+            </div>
+            <div class="card-expandable-content">
+              <div class="slider-container">
+                <div class="slider-track" id="f1Slider"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Random Section -->
+          <div class="floating-card" id="randomSection" data-category="random">
+            <div class="card-header">
+              <div class="card-identity">
+                <div class="card-icon-wrapper random-icon">🎲</div>
+                <div>
+                  <h3 class="card-title">Random Collectables</h3>
+                  <span class="card-count">8 unique treasures</span>
+                </div>
+              </div>
+              <div class="expand-controls">
+                <span class="expand-indicator">▼</span>
+              </div>
+            </div>
+            <div class="card-expandable-content">
+              <div class="slider-container">
+                <div class="slider-track" id="randomSlider"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT PAGE -->
+      <div class="page" id="aboutPage">
+        <div class="page-content">
+          <h2 class="hero-title" style="text-align: center;">About Calidef Collectables</h2>
+          <p class="hero-subtitle" style="text-align: center; margin-bottom: var(--space-2xl);">Our story of passion, preservation, and the pursuit of rare treasures.</p>
+          
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="about-icon-large">📖</div>
+              <h3 style="margin-bottom: var(--space-md);">Our Story</h3>
+              <p style="color: var(--text-secondary);">Founded in 2020 by a group of passionate collectors, Calidef started as a small trading circle and grew into a premier destination for rare and unique collectables. We believe every card tells a story.</p>
+            </div>
+            
+            <div class="about-card">
+              <div class="about-icon-large">🎯</div>
+              <h3 style="margin-bottom: var(--space-md);">Our Mission</h3>
+              <p style="color: var(--text-secondary);">To connect collectors with the pieces they've been searching for. We authenticate every item, ensuring you receive genuine, high-quality collectables that will be treasured for generations.</p>
+            </div>
+            
+            <div class="about-card">
+              <div class="about-icon-large">💎</div>
+              <h3 style="margin-bottom: var(--space-md);">Quality Guarantee</h3>
+              <p style="color: var(--text-secondary);">Every item undergoes rigorous authentication. From GPK cards to F1 memorabilia, we guarantee authenticity and condition as described. Your trust is our most valuable asset.</p>
+            </div>
+            
+            <div class="about-card">
+              <div class="about-icon-large">🌍</div>
+              <h3 style="margin-bottom: var(--space-md);">Global Community</h3>
+              <p style="color: var(--text-secondary);">We ship worldwide and have collectors in over 40 countries. Join our community of enthusiasts who share your passion for the weird, wonderful, and rare.</p>
+            </div>
+            
+            <div class="about-card">
+              <div class="about-icon-large">🔍</div>
+              <h3 style="margin-bottom: var(--space-md);">Curation Process</h3>
+              <p style="color: var(--text-secondary);">Our team of experts carefully selects each piece. We don't just sell collectables; we curate experiences and help build collections that reflect your unique taste.</p>
+            </div>
+            
+            <div class="about-card">
+              <div class="about-icon-large">🤝</div>
+              <h3 style="margin-bottom: var(--space-md);">Customer First</h3>
+              <p style="color: var(--text-secondary);">We offer 24-hour shipping, hassle-free returns, and dedicated support. Your satisfaction isn't just guaranteed—it's our obsession.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ PAGE -->
+      <div class="page" id="faqPage">
+        <div class="page-content">
+          <h2 class="hero-title" style="text-align: center;">Frequently Asked Questions</h2>
+          <p class="hero-subtitle" style="text-align: center; margin-bottom: var(--space-2xl);">Everything you need to know about collecting with Calidef.</p>
+          
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How do I know items are authentic?</span>
+                <span style="color: var(--gold);">▼</span>
+              </div>
+              <div class="faq-answer">
+                <p>Every item undergoes a multi-point authentication process by our team of experts. We verify holograms, serial numbers, and physical characteristics. We provide certificates of authenticity for items valued over $100.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What payment methods do you accept?</span>
+                <span style="color: var(--gold);">▼</span>
+              </div>
+              <div class="faq-answer">
+                <p>We accept PayPal for instant purchases directly on our site, and you can also find our items on eBay. Both options are secure and offer buyer protection.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Can I return or exchange an item?</span>
+                <span style="color: var(--gold);">▼</span>
+              </div>
+              <div class="faq-answer">
+                <p>Yes! We offer a 30-day return policy. Items must be returned in their original condition with all packaging and certificates. Contact our support team to initiate a return.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Do you buy collections?</span>
+                <span style="color: var(--gold);">▼</span>
+              </div>
+              <div class="faq-answer">
+                <p>Absolutely! We're always looking to acquire quality collections. Contact us with details and photos of your collection, and our acquisition team will provide a competitive offer within 48 hours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT PAGE -->
+      <div class="page" id="contactPage">
+        <div class="page-content">
+          <h2 class="hero-title" style="text-align: center;">Get In Touch</h2>
+          <p class="hero-subtitle" style="text-align: center; margin-bottom: var(--space-2xl);">Have questions? Want to sell your collection? We'd love to hear from you.</p>
+          
+          <form class="contact-form" id="contactForm">
+            <input type="text" class="form-input" placeholder="Your Name" required>
+            <input type="email" class="form-input" placeholder="Email Address" required>
+            <select class="form-input" style="appearance: none;">
+              <option value="">Select Topic</option>
+              <option value="buying">Buying Inquiry</option>
+              <option value="selling">Selling Collection</option>
+              <option value="support">Customer Support</option>
+              <option value="other">Other</option>
+            </select>
+            <textarea class="form-input form-textarea" placeholder="Your Message" required></textarea>
+            <button type="submit" class="submit-btn">Send Message ✉️</button>
+          </form>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-xl); margin-top: var(--space-3xl); text-align: center;">
+            <div>
+              <div style="font-size: 2rem; margin-bottom: var(--space-sm);">📧</div>
+              <h4>Email</h4>
+              <p style="color: var(--text-secondary);">hello@calidef.com</p>
+            </div>
+            <div>
+              <div style="font-size: 2rem; margin-bottom: var(--space-sm);">📞</div>
+              <h4>Phone</h4>
+              <p style="color: var(--text-secondary);">+1 (555) 123-4567</p>
+            </div>
+            <div>
+              <div style="font-size: 2rem; margin-bottom: var(--space-sm);">📍</div>
+              <h4>Location</h4>
+              <p style="color: var(--text-secondary);">Los Angeles, CA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick View Modal with Purchase Options -->
+    <div class="modal-overlay" id="quickViewModal">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>© 2026 Calidef Collectables. All rights reserved.</p>
+      <div class="footer-links">
+        <span class="footer-link" data-page="about">About Us</span>
+        <span class="footer-link" data-page="faq">FAQ</span>
+        <span class="footer-link" data-page="contact">Contact</span>
+        <span class="footer-link">Privacy Policy</span>
+        <span class="footer-link">Terms of Service</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+      
+      // ========== PRODUCT DATABASE WITH EBAY & PAYPAL LINKS ==========
+      // IMPORTANT: Replace these with your actual eBay listing URLs and PayPal button IDs
+      const productDatabase = {
+        gpk: [
+          { 
+            id: 'gpk1', 
+            name: 'Adam Bomb Series 1', 
+            price: '189.00', 
+            rarity: 'Legendary', 
+            emoji: '💣', 
+            badge: 'HOT', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+adam+bomb+series+1',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK1' // Replace with actual PayPal button ID
+          },
+          { 
+            id: 'gpk2', 
+            name: 'Leaky Lindsay', 
+            price: '95.00', 
+            rarity: 'Rare', 
+            emoji: '💧', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+leaky+lindsay',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK2'
+          },
+          { 
+            id: 'gpk3', 
+            name: 'Dead Ted', 
+            price: '150.00', 
+            rarity: 'Ultra Rare', 
+            emoji: '🧸', 
+            badge: 'NEW', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+dead+ted',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK3'
+          },
+          { 
+            id: 'gpk4', 
+            name: 'Bony Joanie', 
+            price: '110.00', 
+            rarity: 'Rare', 
+            emoji: '🦴', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+bony+joanie',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK4'
+          },
+          { 
+            id: 'gpk5', 
+            name: 'GPK Chrome Refractor', 
+            price: '320.00', 
+            rarity: 'Legendary', 
+            emoji: '✨', 
+            badge: '1/1', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+chrome+refractor',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK5'
+          },
+          { 
+            id: 'gpk6', 
+            name: 'Nasty Nick Original', 
+            price: '78.00', 
+            rarity: 'Common', 
+            emoji: '🤢', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+nasty+nick',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK6'
+          },
+          { 
+            id: 'gpk7', 
+            name: 'Junk Food John', 
+            price: '65.00', 
+            rarity: 'Common', 
+            emoji: '🍔', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+junk+food+john',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK7'
+          },
+          { 
+            id: 'gpk8', 
+            name: 'Slobby Robbie', 
+            price: '130.00', 
+            rarity: 'Rare', 
+            emoji: '🍕', 
+            category: 'gpk',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+slobby+robbie',
+            paypalId: 'PAYPAL_BUTTON_ID_GPK8'
+          },
+        ],
+        f1: [
+          { 
+            id: 'f1-1', 
+            name: 'Hamilton Mercedes Relic', 
+            price: '450.00', 
+            rarity: 'Legendary', 
+            emoji: '👑', 
+            badge: 'RELIC', 
+            category: 'f1',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=lewis+hamilton+mercedes+relic+card',
+            paypalId: 'PAYPAL_BUTTON_ID_F1_1'
+          },
+          { 
+            id: 'f1-2', 
+            name: 'Verstappen Gold Parallel', 
+            price: '520.00', 
+            rarity: 'Legendary', 
+            emoji: '🦁', 
+            badge: '/50', 
+            category: 'f1',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=max+verstappen+gold+parallel+card',
+            paypalId: 'PAYPAL_BUTTON_ID_F1_2'
+          },
+          { 
+            id: 'f1-3', 
+            name: 'Senna Tribute Card', 
+            price: '680.00', 
+            rarity: 'Ultra Rare', 
+            emoji: '🇧🇷', 
+            badge: 'ICON', 
+            category: 'f1',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=ayrton+senna+tribute+card',
+            paypalId: 'PAYPAL_BUTTON_ID_F1_3'
+          },
+          { 
+            id: 'f1-4', 
+            name: 'Ferrari SF-23 Parallel', 
+            price: '210.00', 
+            rarity: 'Rare', 
+            emoji: '🔴', 
+            category: 'f1',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=ferrari+sf-23+parallel+card',
+            paypalId: 'PAYPAL_BUTTON_ID_F1_4'
+          },
+          { 
+            id: 'f1-5', 
+            name: 'McLaren Chrome Insert', 
+            price: '175.00', 
+            rarity: 'Rare', 
+            emoji: '🟠', 
+            category: 'f1',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=mclaren+chrome+insert+card',
+            paypalId: 'PAYPAL_BUTTON_ID_F1_5'
+          },
+          { 
+            id: 'f1-6', 
+            name: 'Alpine Rare Refractor', 
+            price: '110.00', 
+            rarity: 'Uncommon', 
+            emoji: '🔵', 
+            category: 'f1',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=alpine+f1+refractor+card',
+            paypalId: 'PAYPAL_BUTTON_ID_F1_6'
+          },
+        ],
+        random: [
+          { 
+            id: 'rnd1', 
+            name: 'Vintage Pokémon Card', 
+            price: '85.00', 
+            rarity: 'Rare', 
+            emoji: '⚡', 
+            category: 'random',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=vintage+pokemon+card',
+            paypalId: 'PAYPAL_BUTTON_ID_RND1'
+          },
+          { 
+            id: 'rnd2', 
+            name: 'Retro 80s Lunchbox', 
+            price: '120.00', 
+            rarity: 'Unique', 
+            emoji: '🍱', 
+            badge: 'MINT', 
+            category: 'random',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=retro+80s+lunchbox',
+            paypalId: 'PAYPAL_BUTTON_ID_RND2'
+          },
+          { 
+            id: 'rnd3', 
+            name: '90s POG Collection', 
+            price: '45.00', 
+            rarity: 'Common', 
+            emoji: '🥏', 
+            category: 'random',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=90s+pog+collection',
+            paypalId: 'PAYPAL_BUTTON_ID_RND3'
+          },
+          { 
+            id: 'rnd4', 
+            name: 'Mystery Sealed Box', 
+            price: '200.00', 
+            rarity: 'Mystery', 
+            emoji: '📦', 
+            badge: '???', 
+            category: 'random',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=mystery+sealed+collectable+box',
+            paypalId: 'PAYPAL_BUTTON_ID_RND4'
+          },
+          { 
+            id: 'rnd5', 
+            name: 'GPK Sticker Lot', 
+            price: '30.00', 
+            rarity: 'Common', 
+            emoji: '⭐', 
+            category: 'random',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=garbage+pail+kids+sticker+lot',
+            paypalId: 'PAYPAL_BUTTON_ID_RND5'
+          },
+          { 
+            id: 'rnd6', 
+            name: 'F1 Mini Helmet', 
+            price: '150.00', 
+            rarity: 'Rare', 
+            emoji: '⛑️', 
+            category: 'random',
+            ebayLink: 'https://www.ebay.com/sch/i.html?_nkw=f1+mini+helmet+collectable',
+            paypalId: 'PAYPAL_BUTTON_ID_RND6'
+          },
+        ]
+      };
+
+      // ========== STATE MANAGEMENT ==========
+      const state = {
+        expandedCard: null,
+        currentPage: 'home',
+        modalOpen: false,
+        currentProduct: null
+      };
+
+      // ========== DOM CACHE ==========
+      const DOM = {
+        gpkSlider: document.getElementById('gpkSlider'),
+        f1Slider: document.getElementById('f1Slider'),
+        randomSlider: document.getElementById('randomSlider'),
+        modal: document.getElementById('quickViewModal'),
+        modalBody: document.getElementById('modalBody'),
+        modalClose: document.getElementById('modalClose'),
+        navPills: document.querySelectorAll('#mainNav .nav-pill'),
+        collectibleGrid: document.getElementById('collectibleGrid'),
+        pages: document.querySelectorAll('.page'),
+        faqItems: document.querySelectorAll('.faq-item'),
+        contactForm: document.getElementById('contactForm'),
+        footerLinks: document.querySelectorAll('.footer-link[data-page]'),
+        logoContainer: document.querySelector('.logo-container')
+      };
+
+      // ========== PURCHASE HANDLER ==========
+      class PurchaseHandler {
+        static buyWithPayPal(product) {
+          // Option 1: Use PayPal JavaScript SDK (requires PayPal business account)
+          // Uncomment and configure this section if you have a PayPal business account
+          /*
+          if (window.paypal) {
+            paypal.Buttons({
+              createOrder: function(data, actions) {
+                return actions.order.create({
+                  purchase_units: [{
+                    description: product.name,
+                    amount: { value: product.price }
+                  }]
+                });
+              },
+              onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                  alert('Transaction completed by ' + details.payer.name.given_name + '! Thank you for your purchase.');
+                });
+              }
+            }).render('#paypal-button-container-' + product.id);
+          }
+          */
+          
+          // Option 2: Open PayPal.me link (simpler, no SDK needed)
+          const paypalMeLink = `https://www.paypal.me/calidefcollectables/${product.price}`;
+          window.open(paypalMeLink, '_blank');
+          
+          // Option 3: Direct PayPal payment link (requires business account setup)
+          // const paypalDirectLink = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=YOUR_PAYPAL_EMAIL&item_name=${encodeURIComponent(product.name)}&amount=${product.price}&currency_code=USD`;
+          // window.open(paypalDirectLink, '_blank');
+        }
+
+        static buyOnEbay(product) {
+          if (product.ebayLink) {
+            window.open(product.ebayLink, '_blank');
+          } else {
+            // Fallback to generic eBay search
+            const searchQuery = encodeURIComponent(product.name);
+            window.open(`https://www.ebay.com/sch/i.html?_nkw=${searchQuery}`, '_blank');
+          }
+        }
+
+        static createPayPalForm(product) {
+          // This creates a dynamic PayPal form (alternative method)
+          const form = document.createElement('form');
+          form.action = 'https://www.paypal.com/cgi-bin/webscr';
+          form.method = 'post';
+          form.target = '_blank';
+          
+          form.innerHTML = `
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL@example.com">
+            <input type="hidden" name="item_name" value="${product.name}">
+            <input type="hidden" name="amount" value="${product.price}">
+            <input type="hidden" name="currency_code" value="USD">
+            <input type="hidden" name="button_subtype" value="services">
+            <input type="hidden" name="no_note" value="0">
+          `;
+          
+          document.body.appendChild(form);
+          form.submit();
+          document.body.removeChild(form);
+        }
+      }
+
+      // ========== PRODUCT RENDERER ==========
+      class ProductRenderer {
+        static createProductCard(product) {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.setAttribute('data-product-id', product.id);
+          card.setAttribute('data-category', product.category);
+          
+          card.innerHTML = `
+            ${product.badge ? `<span class="product-badge ${product.category}-badge">${product.badge}</span>` : ''}
+            <div class="product-visual">${product.emoji}</div>
+            <div class="product-details">
+              <h4 class="product-name">${product.name}</h4>
+              <span class="product-rarity">${product.rarity}</span>
+              <span class="product-price">$${product.price}</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-paypal paypal-btn" data-product-id="${product.id}">
+                <span class="btn-icon">💳</span> Buy with PayPal
+              </button>
+              <button class="btn btn-ebay ebay-btn" data-product-id="${product.id}">
+                <span class="btn-icon">🛒</span> View on eBay
+              </button>
+            </div>
+          `;
+          
+          // Add event listeners for purchase buttons
+          setTimeout(() => {
+            const paypalBtn = card.querySelector('.paypal-btn');
+            const ebayBtn = card.querySelector('.ebay-btn');
+            
+            if (paypalBtn) {
+              paypalBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                PurchaseHandler.buyWithPayPal(product);
+              });
+            }
+            
+            if (ebayBtn) {
+              ebayBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                PurchaseHandler.buyOnEbay(product);
+              });
+            }
+          }, 0);
+          
+          // Click on product visual or name opens modal
+          const visualEl = card.querySelector('.product-visual');
+          const nameEl = card.querySelector('.product-name');
+          
+          [visualEl, nameEl].forEach(el => {
+            if (el) {
+              el.style.cursor = 'pointer';
+              el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                ProductRenderer.openQuickView(product);
+              });
+            }
+          });
+          
+          return card;
+        }
+
+        static openQuickView(product) {
+          state.currentProduct = product;
+          
+          DOM.modalBody.innerHTML = `
+            <div style="font-size: 5rem; margin-bottom: 1rem;">${product.emoji}</div>
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">${product.name}</h2>
+            <p style="color: var(--gold); font-size: 1.2rem; margin-bottom: 0.5rem;">${product.rarity}</p>
+            <p style="font-size: 2rem; font-weight: 700; color: var(--gold-light); margin-bottom: 1.5rem;">$${product.price}</p>
+            ${product.badge ? `<span style="display: inline-block; background: var(--accent-gpk); padding: 0.5rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;">${product.badge}</span>` : ''}
+            
+            <div class="modal-product-actions">
+              <button class="modal-btn btn-paypal" id="modalPayPalBtn">
+                <span>💳</span> Purchase Instantly with PayPal
+              </button>
+              <button class="modal-btn btn-ebay" id="modalEbayBtn">
+                <span>🛒</span> View Listing on eBay
+              </button>
+            </div>
+            
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: var(--space-lg);">
+              🔒 Secure payment • 30-day returns • Authenticity guaranteed
+            </p>
+          `;
+          
+          // Add event listeners to modal buttons
+          setTimeout(() => {
+            const modalPayPalBtn = document.getElementById('modalPayPalBtn');
+            const modalEbayBtn = document.getElementById('modalEbayBtn');
+            
+            if (modalPayPalBtn) {
+              modalPayPalBtn.addEventListener('click', () => {
+                PurchaseHandler.buyWithPayPal(product);
+              });
+            }
+            
+            if (modalEbayBtn) {
+              modalEbayBtn.addEventListener('click', () => {
+                PurchaseHandler.buyOnEbay(product);
+              });
+            }
+          }, 0);
+          
+          DOM.modal.classList.add('active');
+          state.modalOpen = true;
+        }
+
+        static closeQuickView() {
+          DOM.modal.classList.remove('active');
+          state.modalOpen = false;
+          state.currentProduct = null;
+        }
+      }
+
+      // ========== SLIDER MANAGER ==========
+      class SliderManager {
+        static populateAllSliders() {
+          this.populateSlider(DOM.gpkSlider, productDatabase.gpk);
+          this.populateSlider(DOM.f1Slider, productDatabase.f1);
+          this.populateSlider(DOM.randomSlider, productDatabase.random);
+        }
+
+        static populateSlider(sliderElement, products) {
+          if (!sliderElement) return;
+          sliderElement.innerHTML = '';
+          products.forEach(product => {
+            sliderElement.appendChild(ProductRenderer.createProductCard(product));
+          });
+        }
+      }
+
+      // ========== EXPANSION MANAGER ==========
+      class ExpansionManager {
+        static toggleCard(cardElement) {
+          if (state.expandedCard === cardElement) {
+            this.collapseCard(cardElement);
+            state.expandedCard = null;
+          } else {
+            if (state.expandedCard) {
+              this.collapseCard(state.expandedCard);
+            }
+            this.expandCard(cardElement);
+            state.expandedCard = cardElement;
+          }
+        }
+
+        static expandCard(cardElement) {
+          cardElement.classList.add('expanded');
+          setTimeout(() => {
+            cardElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 100);
+        }
+
+        static collapseCard(cardElement) {
+          cardElement.classList.remove('expanded');
+        }
+
+        static handleOutsideClick(event) {
+          if (!state.expandedCard) return;
+          const isClickInside = state.expandedCard.contains(event.target);
+          const isModalClick = DOM.modal.contains(event.target);
+          const isPurchaseButton = event.target.closest('.btn-paypal') || event.target.closest('.btn-ebay');
+          
+          if (!isClickInside && !isModalClick && !state.modalOpen && !isPurchaseButton) {
+            this.collapseCard(state.expandedCard);
+            state.expandedCard = null;
+          }
+        }
+      }
+
+      // ========== PAGE MANAGER ==========
+      class PageManager {
+        static navigateTo(pageName) {
+          state.currentPage = pageName;
+          
+          DOM.pages.forEach(page => page.classList.remove('active'));
+          
+          const targetPage = document.getElementById(`${pageName}Page`);
+          if (targetPage) {
+            targetPage.classList.add('active');
+          }
+          
+          DOM.navPills.forEach(pill => {
+            pill.classList.toggle('active', pill.dataset.page === pageName);
+          });
+          
+          if (state.expandedCard) {
+            ExpansionManager.collapseCard(state.expandedCard);
+            state.expandedCard = null;
+          }
+          
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          
+          if (pageName === 'home') {
+            SliderManager.populateAllSliders();
+          }
+        }
+      }
+
+      // ========== FAQ MANAGER ==========
+      class FAQManager {
+        static initialize() {
+          DOM.faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+              item.classList.toggle('expanded');
+              
+              const arrow = item.querySelector('.faq-question span:last-child');
+              if (arrow) {
+                arrow.textContent = item.classList.contains('expanded') ? '▲' : '▼';
+              }
+            });
+          });
+        }
+      }
+
+      // ========== EVENT MANAGER ==========
+      class EventManager {
+        static initialize() {
+          // Card header clicks (delegation)
+          if (DOM.collectibleGrid) {
+            DOM.collectibleGrid.addEventListener('click', (e) => {
+              const header = e.target.closest('.card-header');
+              if (!header) return;
+              
+              const card = header.closest('.floating-card');
+              if (card) {
+                e.stopPropagation();
+                ExpansionManager.toggleCard(card);
+              }
+            });
+          }
+          
+          // Outside click handler
+          document.addEventListener('click', (e) => {
+            ExpansionManager.handleOutsideClick(e);
+          });
+          
+          // Modal close
+          DOM.modalClose.addEventListener('click', () => {
+            ProductRenderer.closeQuickView();
+          });
+          
+          // Close modal on overlay click
+          DOM.modal.addEventListener('click', (e) => {
+            if (e.target === DOM.modal) {
+              ProductRenderer.closeQuickView();
+            }
+          });
+          
+          // Keyboard navigation
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              if (state.modalOpen) {
+                ProductRenderer.closeQuickView();
+              } else if (state.expandedCard) {
+                ExpansionManager.collapseCard(state.expandedCard);
+                state.expandedCard = null;
+              }
+            }
+          });
+          
+          // Navigation pills
+          DOM.navPills.forEach(pill => {
+            pill.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const pageName = pill.dataset.page;
+              PageManager.navigateTo(pageName);
+            });
+          });
+          
+          // Footer links
+          DOM.footerLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              const pageName = link.dataset.page;
+              if (pageName) {
+                PageManager.navigateTo(pageName);
+              }
+            });
+          });
+          
+          // Logo click
+          if (DOM.logoContainer) {
+            DOM.logoContainer.addEventListener('click', () => {
+              PageManager.navigateTo('home');
+            });
+          }
+          
+          // Contact form
+          if (DOM.contactForm) {
+            DOM.contactForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              alert('✨ Thank you for your message! We\'ll get back to you within 24 hours.');
+              DOM.contactForm.reset();
+            });
+          }
+          
+          // FAQ initialization
+          FAQManager.initialize();
+          
+          // Parallax effect
+          document.addEventListener('mousemove', (e) => {
+            const layers = document.querySelectorAll('.parallax-layer');
+            const mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            const mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            
+            layers.forEach((layer, index) => {
+              const speed = (index + 1) * 15;
+              const x = mouseX * speed;
+              const y = mouseY * speed;
+              layer.style.transform = `translate(${x}px, ${y}px)`;
+            });
+          });
+          
+          // Intersection Observer
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+              }
+            });
+          }, { threshold: 0.1 });
+          
+          document.querySelectorAll('.floating-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+            
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, 100);
+          });
+        }
+      }
+
+      // ========== INITIALIZATION ==========
+      function init() {
+        SliderManager.populateAllSliders();
+        EventManager.initialize();
+        PageManager.navigateTo('home');
+        
+        console.log('🔥 Calidef Collectables v4.0 - With Purchase Options');
+        console.log('💳 Payment Methods: PayPal + eBay');
+        console.log('🛒 Features: Instant Purchase, eBay Integration, Secure Checkout');
+        console.log('⚠️ IMPORTANT: Update productDatabase with your actual eBay links and PayPal details!');
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
